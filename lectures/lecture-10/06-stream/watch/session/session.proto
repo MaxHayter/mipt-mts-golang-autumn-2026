@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package session.v1;
+
+option go_package = "lecture10/06-stream/watch/session;session";
+
+message Session {
+  string login = 1;
+  string user_agent = 2;
+}
+
+message SessionID {
+  string id = 1;
+}
+
+message DeleteResponse {
+  bool deleted = 1;
+}
+
+message WatchRequest {}
+
+message SessionEvent {
+  enum Kind {
+    KIND_UNSPECIFIED = 0;
+    KIND_CREATED = 1;
+    KIND_DELETED = 2;
+  }
+  Kind kind = 1;
+  string id = 2;
+  string login = 3;
+}
+
+service AuthChecker {
+  rpc Create(Session) returns (SessionID);
+  rpc Check(SessionID) returns (Session);
+  rpc Delete(SessionID) returns (DeleteResponse);
+  rpc Watch(WatchRequest) returns (stream SessionEvent);
+}

@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package session.v1;
+
+option go_package = "lecture10/05-grpc/session;session";
+
+message Session {
+  string login = 1;
+  string user_agent = 2;
+}
+
+message SessionID {
+  string id = 1;
+}
+
+message DeleteResponse {
+  bool deleted = 1;
+}
+
+service AuthChecker {
+  rpc Create(Session) returns (SessionID);
+  rpc Check(SessionID) returns (Session);
+  rpc Delete(SessionID) returns (DeleteResponse);
+}
