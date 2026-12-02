@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package session.v1;
+
+option go_package = "lecture10/08-gateway/session;session";
+
+import "google/api/annotations.proto";
+
+message Session {
+  string login = 1;
+  string user_agent = 2;
+}
+
+message SessionWithID {
+  string id = 1;
+  Session session = 2;
+}
+
+message SessionID {
+  string id = 1;
+}
+
+service AuthChecker {
+  rpc Create(SessionWithID) returns (SessionID) {
+    option (google.api.http) = {
+      put: "/v1/sessions/{id}"
+      body: "session"
+    };
+  }
+}

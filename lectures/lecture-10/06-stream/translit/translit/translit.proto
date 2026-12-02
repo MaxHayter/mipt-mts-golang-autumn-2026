@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package translit.v1;
+
+option go_package = "lecture10/06-stream/translit/translit;translit";
+
+message Word {
+  string word = 1;
+}
+
+// Двунаправленный стрим: клиент шлёт слова латиницей, сервер возвращает
+// кириллицу по мере обработки.
+service Transliteration {
+  rpc EnRu(stream Word) returns (stream Word);
+}
